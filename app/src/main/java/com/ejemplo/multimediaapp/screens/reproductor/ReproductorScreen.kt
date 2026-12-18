@@ -29,13 +29,15 @@ fun ReproductorScreen(
     ) { concedido -> if (concedido) vm.iniciarGrabacion() }
     val completado by vm.completado.collectAsState()
 
-    if (completado) Text("✅ Reproducción completada", color = MaterialTheme.colorScheme.primary)
-    Button(onClick = { vm.cargarVideo() }) { Text("Vídeo") }
-
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (completado) Text("✅ Reproducción completada", color = MaterialTheme.colorScheme.primary)
+        Button(onClick = { vm.cargarVideo() }) { Text("Vídeo") }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
                 val ok = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
